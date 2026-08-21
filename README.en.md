@@ -14,7 +14,7 @@ with a floating glassmorphism panel at the top-right corner of the DSH web UI.
 |---------|-------------|
 | 🧾 Today's Tokens | Real-time cumulative token consumption (input + cache read + output) |
 | 💰 Today's Cost | Cost calculated with official pricing + peak/valley tier (valley = 50% off) |
-| 💬 Sessions | Number of model calls completed today |
+| 💬 Sessions | Number of user messages sent today (`user/message` events, filtered by `source.kind === 'user'`) |
 | 📈 Avg / Session | Average tokens per call today |
 | 🔴🟢 Status Ring | 48px breathing ring: green = valley (half price), red = peak (full price) |
 | 🕐 Real-time Clock | Beijing time (UTC+8, no DST), shows HH:MM:SS + weekday |
@@ -67,7 +67,8 @@ DSH session events (session/event)
 ```
 
 - Data comes from DSH's internal event system — **no browser extension needed**
-- Counted once per completed model call (`assistant/message` event), no duplicate counting
+- Counted once per completed model call (`assistant/message` event) for tokens/cost, no duplicate counting
+- Sessions count `user/message` events (`source.kind === 'user'`, real human messages) — a conversation with multiple tool-call steps still counts as 1
 - On restart, the plugin recovers from the persisted file and continues
 
 ---
