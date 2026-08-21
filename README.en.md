@@ -78,7 +78,7 @@ DSH session events (session/event)
 ### 4.1 Plugin Source
 
 ```
-D:\deepseek\plugins\dsh-monitor\
+dsh-monitor\
 ├── package.json          # Plugin manifest
 ├── lib\
 │   ├── index.js          # Server: event listener, pricing, API, UI injection
@@ -89,14 +89,14 @@ D:\deepseek\plugins\dsh-monitor\
 
 ### 4.2 Register in DSH Web Profile
 
-1. **`C:\Users\LiuXing\.dsh\profiles\web\package.json`** — add dependency:
+1. **`~/.dsh/profiles/web/package.json`** — add dependency:
 
 ```json
 {
   "name": "dsh-profile-web",
   "private": true,
   "dependencies": {
-    "dsh-monitor": "file:D:/deepseek/plugins/dsh-monitor"
+    "dsh-monitor": "file:./dsh-monitor"
   },
   "dsh": {
     "profile": {
@@ -113,7 +113,7 @@ D:\deepseek\plugins\dsh-monitor\
 > `@deepseek-ai/dsh-web-app`). **Do not** put a single plugin in `bundles`,
 > or DSH will hang on startup.
 
-2. **`C:\Users\LiuXing\.dsh\profiles\web\cordis.patch.yml`** — load via `insert`:
+2. **`~/.dsh/profiles/web/cordis.patch.yml`** — load via `insert`:
 
 ```yaml
 - insert:
@@ -124,11 +124,11 @@ D:\deepseek\plugins\dsh-monitor\
 3. **Install dependencies** (in the profile directory):
 
 ```powershell
-cd C:\Users\LiuXing\.dsh\profiles\web
+cd ~/.dsh/profiles/web
 corepack pnpm install
 ```
 
-4. **Restart DSH**: `powershell -ExecutionPolicy Bypass -File D:\deepseek\_restart-dsh.ps1`
+4. **Restart DSH**: `dsh web` (or however you usually start DSH)
 
 ### 4.3 Verify
 
@@ -289,15 +289,15 @@ A: The browser extension injects into the page's network layer, which cannot int
 
 ```powershell
 # Syntax check
-node --check D:\deepseek\plugins\dsh-monitor\lib\index.js
-node --check D:\deepseek\plugins\dsh-monitor\lib\ui.js
+node --check lib/index.js
+node --check lib/ui.js
 
 # Start a test instance (port 3090, does not affect the production 3080 instance)
-node "C:\Users\LiuXing\AppData\Roaming\npm\node_modules\@deepseek-ai\dsh\lib\bin.js" web --port 3090 --no-open
+dsh web --port 3090 --no-open
 # Then visit http://127.0.0.1:3090/api/dsh-monitor
 
 # Sync source changes to profile (file: link):
-cd C:\Users\LiuXing\.dsh\profiles\web
+cd ~/.dsh/profiles/web
 corepack pnpm install
 # Then restart DSH
 ```

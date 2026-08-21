@@ -80,7 +80,7 @@ DSH 会话事件（session/event）
 ### 4.1 插件源码位置
 
 ```
-D:\deepseek\plugins\dsh-monitor\
+dsh-monitor\
 ├── package.json          # 插件清单（name/main/exports）
 ├── lib\
 │   ├── index.js          # 服务端：事件监听 + 计费 + 数据 API + UI 注入
@@ -91,14 +91,14 @@ D:\deepseek\plugins\dsh-monitor\
 
 ### 4.2 注册到 DSH Web 配置
 
-1. **`C:\Users\LiuXing\.dsh\profiles\web\package.json`** — 添加依赖：
+1. **`~/.dsh/profiles/web/package.json`** — 添加依赖：
 
 ```json
 {
   "name": "dsh-profile-web",
   "private": true,
   "dependencies": {
-    "dsh-monitor": "file:D:/deepseek/plugins/dsh-monitor"
+    "dsh-monitor": "file:./dsh-monitor"
   },
   "dsh": {
     "profile": {
@@ -113,7 +113,7 @@ D:\deepseek\plugins\dsh-monitor\
 
 > ⚠️ `bundles` 数组只放 bundle 组装包（`@deepseek-ai/dsh-base`、`@deepseek-ai/dsh-web-app`），**不要**把单个插件加进 bundles，否则 DSH 启动会卡住。
 
-2. **`C:\Users\LiuXing\.dsh\profiles\web\cordis.patch.yml`** — 通过 insert 加载插件：
+2. **`~/.dsh/profiles/web/cordis.patch.yml`** — 通过 insert 加载插件：
 
 ```yaml
 # 你的 profile 补丁层（追加到末尾）
@@ -125,11 +125,11 @@ D:\deepseek\plugins\dsh-monitor\
 3. **安装依赖**（在 profile 目录执行）：
 
 ```powershell
-cd C:\Users\LiuXing\.dsh\profiles\web
+cd ~/.dsh/profiles/web
 corepack pnpm install
 ```
 
-4. **重启 DSH**：`powershell -ExecutionPolicy Bypass -File D:\deepseek\_restart-dsh.ps1`
+4. **重启 DSH**：`dsh web`（或你常用的 DSH 启动方式）
 
 ### 4.3 验证安装
 
@@ -290,15 +290,15 @@ A：浏览器扩展版依赖注入页面网络层，在 DSH 上无法捕获（DS
 
 ```powershell
 # 语法检查
-node --check D:\deepseek\plugins\dsh-monitor\lib\index.js
-node --check D:\deepseek\plugins\dsh-monitor\lib\ui.js
+node --check lib/index.js
+node --check lib/ui.js
 
 # 单独启动测试实例（不影响正式 3080 实例）
-node "C:\Users\LiuXing\AppData\Roaming\npm\node_modules\@deepseek-ai\dsh\lib\bin.js" web --port 3090 --no-open
+dsh web --port 3090 --no-open
 # 然后访问 http://127.0.0.1:3090/api/dsh-monitor
 
 # 修改插件源码后同步到 profile（file: 链接）：
-cd C:\Users\LiuXing\.dsh\profiles\web
+cd ~/.dsh/profiles/web
 corepack pnpm install
 # 再重启 DSH
 ```
