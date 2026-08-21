@@ -14,7 +14,7 @@ with a floating glassmorphism panel at the top-right corner of the DSH web UI.
 |---------|-------------|
 | 🧾 Today's Tokens | Real-time cumulative token consumption (input + cache read + output) |
 | 💰 Today's Cost | Cost calculated with official pricing + peak/valley tier (valley = 50% off) |
-| 💬 Sessions | Number of user messages sent today (`user/message` events, filtered by `source.kind === 'user'`) |
+| 💬 Sessions | Number of user messages sent today (`turn/start` events — one turn per interaction, excludes tool-call steps) |
 | 📈 Avg / Session | Average tokens per call today |
 | 🔴🟢 Status Ring | 48px breathing ring: green = valley (half price), red = peak (full price) |
 | 🕐 Real-time Clock | Beijing time (UTC+8, no DST), shows HH:MM:SS + weekday |
@@ -68,7 +68,7 @@ DSH session events (session/event)
 
 - Data comes from DSH's internal event system — **no browser extension needed**
 - Counted once per completed model call (`assistant/message` event) for tokens/cost, no duplicate counting
-- Sessions count `user/message` events (`source.kind === 'user'`, real human messages) — a conversation with multiple tool-call steps still counts as 1
+- Sessions count `turn/start` events (agent-loop opens one turn per user interaction) — a conversation with multiple tool-call steps still counts as 1; restored from the persistence file on restart (natural-day accumulation, same as tokens)
 - On restart, the plugin recovers from the persisted file and continues
 
 ---
@@ -313,6 +313,7 @@ corepack pnpm install
 
 | Version | Date | Notes |
 |---------|------|-------|
+| 1.2.1 | 2026-08-21 | Fixed sessions resetting to 0 on restart; switch to `turn/start` counting (one turn per interaction, reliable for direct web messages too) |
 | 1.2.0 | 2026-08-21 | Quota cap now configurable (`config.quotaLimit`, default 10) — no code changes needed |
 | 1.1.0 | 2026-08-21 | Sessions count changed to user messages (`user/message` + `source.kind=user` filter), fixed multi-step tool call inflation |
 | 1.0.0 | 2026-08-21 | First DSH-native release: real event accumulation, official peak/valley pricing, floating panel UI, daily rollover |
