@@ -116,9 +116,12 @@ dsh-monitor\
 2. **`~/.dsh/profiles/web/cordis.patch.yml`** — load via `insert`:
 
 ```yaml
+# Your profile patch layer (append to the end)
 - insert:
     - id: dsh-monitor
       name: 'dsh-monitor'
+      config:
+        quotaLimit: 50   # optional: today's quota cap in CNY, default 10
 ```
 
 3. **Install dependencies** (in the profile directory):
@@ -310,4 +313,6 @@ corepack pnpm install
 
 | Version | Date | Notes |
 |---------|------|-------|
+| 1.2.0 | 2026-08-21 | Quota cap now configurable (`config.quotaLimit`, default 10) — no code changes needed |
+| 1.1.0 | 2026-08-21 | Sessions count changed to user messages (`user/message` + `source.kind=user` filter), fixed multi-step tool call inflation |
 | 1.0.0 | 2026-08-21 | First DSH-native release: real event accumulation, official peak/valley pricing, floating panel UI, daily rollover |
