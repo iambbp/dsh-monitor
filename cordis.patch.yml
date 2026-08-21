@@ -1,0 +1,9 @@
+# dsh-monitor bundle layer — applied when a profile lists this bundle
+# (package.json declares `dsh.bundle.patch` pointing at this file).
+#
+# `name` is a PACKAGE NAME (resolved through the profile's node_modules),
+# NOT a relative path. Installing via `dsh plugin --profile web add <src>`
+# auto-applies this insert — no manual cordis.patch.yml edits needed.
+- insert:
+    - id: dsh-monitor
+      name: dsh-monitor
