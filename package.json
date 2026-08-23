@@ -1,7 +1,7 @@
 {
   "name": "dsh-monitor",
   "description": "DEEPSEEK 监控插件（峰谷时段版）— DSH 原生插件：实时 API 用量监控与峰谷价格提示悬浮窗",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

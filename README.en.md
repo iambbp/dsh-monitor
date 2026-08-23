@@ -32,12 +32,12 @@ with a floating glassmorphism panel at the top-right corner of the DSH web UI.
 
 > Source: <https://api-docs.deepseek.com/quick_start/pricing/>
 
-### Peak/Valley Windows (daily, including weekends)
+### Peak/Valley Windows (official rules, effective 2026-08-23)
 
-| Tier | Beijing Time | Multiplier |
-|------|-------------|:----------:|
-| **Peak** | 09:00–12:00, 14:00–18:00 | 1.0× (full) |
-| **Valley** | Rest (00:00–09:00, 12:00–14:00, 18:00–24:00) | 0.5× (half) |
+| Period | Rule | Multiplier |
+|--------|------|:----------:|
+| **Weekdays** | Peak: 09:00–12:00, 14:00–18:00 Beijing; Valley: rest | Peak 1.0× / Valley 0.5× |
+| **Weekends (Sat & Sun)** | **All-day valley pricing, no peak/valley split** | 0.5× (half) |
 
 ### Official Pricing (CNY per 1M tokens)
 
@@ -313,6 +313,7 @@ corepack pnpm install
 
 | Version | Date | Notes |
 |---------|------|-------|
+| 1.3.0 | 2026-08-23 | Official peak/valley rule update: weekends (Sat/Sun) now all-day valley pricing, weekdays keep original windows |
 | 1.2.1 | 2026-08-21 | Fixed sessions resetting to 0 on restart; switch to `turn/start` counting (one turn per interaction, reliable for direct web messages too) |
 | 1.2.0 | 2026-08-21 | Quota cap now configurable (`config.quotaLimit`, default 10) — no code changes needed |
 | 1.1.0 | 2026-08-21 | Sessions count changed to user messages (`user/message` + `source.kind=user` filter), fixed multi-step tool call inflation |
